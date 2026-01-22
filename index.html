@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script Hub - Web Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>Script Hub</h1>
+                </div>
+                <div class="header-controls">
+                    <button class="btn btn-primary" id="toggleTheme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-secondary" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <div class="nav-item active" data-category="general">
+                        <i class="fas fa-home"></i>
+                        <span>General</span>
+                    </div>
+                    <div class="nav-item" data-category="aimbot">
+                        <i class="fas fa-crosshairs"></i>
+                        <span>Aimbot</span>
+                    </div>
+                    <div class="nav-item" data-category="esp">
+                        <i class="fas fa-eye"></i>
+                        <span>ESP</span>
+                    </div>
+                    <div class="nav-item" data-category="movement">
+                        <i class="fas fa-running"></i>
+                        <span>Movement</span>
+                    </div>
+                    <div class="nav-item" data-category="teleport">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Teleport</span>
+                    </div>
+                    <div class="nav-item" data-category="money">
+                        <i class="fas fa-coins"></i>
+                        <span>Money</span>
+                    </div>
+                    <div class="nav-item" data-category="admin">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Admin</span>
+                    </div>
+                </nav>
+
+                <!-- Status Panel -->
+                <div class="status-panel">
+                    <h3>Status</h3>
+                    <div class="status-item">
+                        <span>Loaded Scripts:</span>
+                        <span id="loadedCount">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Total Scripts:</span>
+                        <span id="totalCount">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Connection:</span>
+                        <span class="status-indicator online">Online</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content">
+                <!-- Category Header -->
+                <div class="category-header">
+                    <h2 id="categoryTitle">General Scripts</h2>
+                    <div class="category-controls">
+                        <button class="btn btn-small" id="loadAllBtn">Load All</button>
+                        <button class="btn btn-small" id="unloadAllBtn">Unload All</button>
+                        <button class="btn btn-small" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scripts Grid -->
+                <div class="scripts-grid" id="scriptsGrid">
+                    <!-- Scripts will be dynamically loaded here -->
+                </div>
+
+                <!-- Script Details Modal -->
+                <div class="modal" id="scriptModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="modalTitle">Script Details</h3>
+                            <button class="modal-close" id="closeModal">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="script-info">
+                                <div class="info-item">
+                                    <label>Name:</label>
+                                    <span id="scriptName">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Category:</label>
+                                    <span id="scriptCategory">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Status:</label>
+                                    <span id="scriptStatus">Unloaded</span>
+                                </div>
+                            </div>
+                            <div class="script-code">
+                                <h4>Script Code:</h4>
+                                <pre id="scriptCode"><code>-- Script code will appear here</code></pre>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" id="loadScriptBtn">Load Script</button>
+                            <button class="btn btn-secondary" id="unloadScriptBtn">Unload Script</button>
+                            <button class="btn btn-info" id="copyScriptBtn">Copy Code</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="modal-close" id="closeSettings">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h4>Appearance</h4>
+                        <div class="setting-item">
+                            <label>Theme:</label>
+                            <select id="themeSelect">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                                <option value="neon">Neon</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Animations:</label>
+                            <input type="checkbox" id="animationsToggle" checked>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h4>Script Settings</h4>
+                        <div class="setting-item">
+                            <label>Auto-load on startup:</label>
+                            <input type="checkbox" id="autoloadToggle">
+                        </div>
+                        <div class="setting-item">
+                            <label>Show notifications:</label>
+                            <input type="checkbox" id="notificationsToggle" checked>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="saveSettings">Save Settings</button>
+                    <button class="btn btn-secondary" id="resetSettings">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Container -->
+        <div class="notification-container" id="notificationContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
